@@ -180,6 +180,20 @@ class CardPanel(Device):
             self.card(surface, (left + at * gap, box.y, wide, high),
                       hand[at], True, hand[at] in marked, pygame.K_RETURN)
 
+    def others(self, surface, players, y=150) -> None:
+        """The other players side by side: (name, how many cards or the
+        cards themselves, is it their turn).
+        """
+        wide = 1080 // max(1, len(players))
+        for i, (name, hand, now) in enumerate(players):
+            x = 60 + i * wide
+            self.text(surface, name, (x + wide // 2, y), 22,
+                      YELLOW if now else WHITE)
+            if isinstance(hand, int):
+                hand = [None] * hand
+            self.row(surface, (x + 10, y + 18, wide - 20, 88), hand,
+                     wide=60, high=88)
+
     def vfd_card(self, surface, x, y, one, size=16, color=CYAN,
                  on=True) -> None:
         """A card of the old displays: a sign and up to one of four suits.

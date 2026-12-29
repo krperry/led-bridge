@@ -70,6 +70,15 @@ class Sim:
                    or Card(rank, one.suit) in mine
                    for rank in range(one.rank + 1, 15))
 
+    def duck(self, options: list[Card]) -> Card:
+        """Take no trick: the highest card that does not win."""
+        under = [c for c in options if not self.beats(c)]
+        if under:
+            return max(under, key=lambda c: c.rank)
+        last = len(self.trick) == len(self.hands) - 1
+        return (max if last and self.trick else min)(
+            options, key=lambda c: c.rank)
+
     def winning(self) -> int | None:
         return winner_of(self.trick, self.trump) if self.trick else None
 
@@ -156,6 +165,7 @@ class TrickGame(CardGame):
         super().__init__(seats, humans, seed, level, pace)
         self.trick: Trick = []
         self.last: Trick = []
+        self.history: list[Trick] = []   # all tricks of this hand
         self.trump, self.due = "", 0
         self.won = [0] * len(seats)
         self.gone: set[Card] = set()     # played in tricks before
@@ -169,6 +179,7 @@ class TrickGame(CardGame):
     def start_tricks(self, leader: int) -> None:
         count = len(self.names)
         self.trick, self.last, self.won = [], [], [0] * count
+        self.history = []
         self.gone, self.voids = set(), [set() for _ in range(count)]
         self.state = PLAY
         self.next_card(leader)
@@ -212,6 +223,7 @@ class TrickGame(CardGame):
         seat = winner_of(self.trick, self.trump)
         self.won[seat] += 1
         self.last, self.trick = self.trick, []
+        self.history.append(self.last)
         self.gone |= {c for _, c in self.last}
         self.taken(seat, [c for _, c in self.last])
         self.tell("trick", seat, self.won[seat])
@@ -267,7 +279,8 @@ class TrickPlay(CardPlay):
         ("Enter or Space", "Play this card, or go on"),
         ("H", "Your cards"), ("T", "The trick on the table"),
         ("Y", "The last trick"), ("S", "Score"),
-        ("L", "The cards you can play now")]
+        ("L", "The cards you can play now"),
+        ("Left and Right Arrow after a hand", "Go through its tricks")]
 
     def questions(self):
         return {**super().questions(), self.LAST: self.last_text}
@@ -306,6 +319,7 @@ class TrickPlay(CardPlay):
                   if leads else f"{self.who(seat)}, {one.name}.",
                   log=True, short=f"{self.who(seat)}, {one.name}.")
         self.at = max(0, min(self.at, len(self.hand()) - 1))
+        self.replayed = -1
 
     def on_trick(self, seat, count):
         self.app.play("arcade", "trick", self.mine(seat),
@@ -321,6 +335,18 @@ class TrickPlay(CardPlay):
         return g.state in (PLAY, TAKEN) and not any(
             g.controller(seat) in g.humans for seat in range(len(g.names)))
 
+    replayed = -1                        # the trick told last
+
+    def look_back(self, way: int) -> None:
+        """After a hand: go through its tricks."""
+        tricks = self.game.history
+        new = max(0, min(len(tricks) - 1, self.replayed + way))
+        self.app.play("keys", "edge" if new == self.replayed else "step")
+        self.replayed = new
+        won = winner_of(tricks[new], self.game.trump)
+        self.say(f"Trick {new + 1}. {self.trick_text(tricks[new])} "
+                 f"{self.verb(won, 'took', 'took')} it.")
+
     def tell_now(self) -> None:
         """Each trick is told by itself, with time to hear it."""
         text, self.notes = " ".join(self.notes), []
@@ -329,6 +355,10 @@ class TrickPlay(CardPlay):
         self.game.wait = max(self.game.wait, 4 * self.game.pace)
 
     def press(self, key):
+        if self.game.state == BETWEEN and self.game.history and key in (
+                pygame.K_LEFT, pygame.K_RIGHT):
+            self.look_back(1 if key == pygame.K_RIGHT else -1)
+            return
         if key in ACT and self.watching and self.game.wait > 0:
             self.game.wait = 0.02        # on with it
             return

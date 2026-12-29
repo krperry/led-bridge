@@ -178,6 +178,7 @@ called IMPs.
 | Y | The last trick |
 | S | Score |
 | L | The cards you can play now |
+| Left and Right Arrow after a hand | Go through its tricks |
 | B | Between boards: play this board again |
 
 ## Practice
