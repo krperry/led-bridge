@@ -260,13 +260,13 @@ SIDES = (0.0, -1.0, 0.0, 1.0)            # where the seats are, by ear
 
 class TrickPlay(CardPlay):
     """A hand of a trick game for the player, by ear and by eye."""
-    LAST = pygame.K_BACKSPACE
+    LAST = pygame.K_y
     TRICK_KEYS = [
         ("Left and Right Arrow", "Go through your cards"),
         ("Up and Down Arrow", "Go to another suit"),
         ("Enter or Space", "Play this card, or go on"),
         ("H", "Your cards"), ("T", "The trick on the table"),
-        ("Backspace", "The last trick"), ("S", "Score"),
+        ("Y", "The last trick"), ("S", "Score"),
         ("L", "The cards you can play now")]
 
     def questions(self):

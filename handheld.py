@@ -12,7 +12,6 @@ from tricks import PLAY
 RANKS = {pygame.K_j: JACK, pygame.K_q: QUEEN, pygame.K_k: KING,
          pygame.K_a: ACE, pygame.K_0: 10,
          **{getattr(pygame, f"K_{n}"): n for n in range(1, 10)}}
-CLEAR = (pygame.K_DELETE, pygame.K_BACKSPACE)
 
 
 class PlayChallenger(PlayBridge):
@@ -79,7 +78,7 @@ class PlayChallenger(PlayBridge):
                 g.go_on()
         elif not g.human_turn:
             self.app.play("keys", "edge")
-        elif key in CLEAR:
+        elif key == pygame.K_DELETE:
             self.number, self.suit = 0, ""
             self.app.play("arcade", "key_tone")
             self.say("Clear.")

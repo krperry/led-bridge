@@ -50,8 +50,8 @@ class PlayBridge(TrickPlay):
         "takes the trick, or else the highest card of the suit led. The "
         "winner leads next. Left and Right Arrow go through your cards, Up "
         "and Down Arrow go to another suit, Enter plays the card.",
-        "H reads your cards, D the dummy, T the trick, Backspace the last "
-        "trick, A the auction, C the contract, S the score, L what you can "
+        "H reads your cards, D the dummy, T the trick, Y the last trick, "
+        "A the auction, C the contract, S the score, L what you can "
         "play. E explains what the calls of the last round mean.",
         "In a match each board has its own score, as in duplicate bridge. A "
         "contract that is made brings its tricks, 50 more, or 300 for a "

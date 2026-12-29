@@ -147,9 +147,9 @@ trick, or else the highest card of the suit led. The winner leads next. Left
 and Right Arrow go through your cards, Up and Down Arrow go to another suit,
 Enter plays the card.
 
-H reads your cards, D the dummy, T the trick, Backspace the last trick, A the
-auction, C the contract, S the score, L what you can play. E explains what the
-calls of the last round mean.
+H reads your cards, D the dummy, T the trick, Y the last trick, A the auction,
+C the contract, S the score, L what you can play. E explains what the calls of
+the last round mean.
 
 In a match each board has its own score, as in duplicate bridge. A contract
 that is made brings its tricks, 50 more, or 300 for a game, or 500 if your
@@ -175,7 +175,7 @@ called IMPs.
 | E | What the last calls mean |
 | C | The contract |
 | T | The trick on the table |
-| Backspace | The last trick |
+| Y | The last trick |
 | S | Score |
 | L | The cards you can play now |
 | B | Between boards: play this board again |
