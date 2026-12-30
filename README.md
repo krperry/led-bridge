@@ -190,6 +190,69 @@ Practice is in Options, when Game type is extended.
 - **Play the contract:** you are always the declarer
 - **Defend:** you always play against the contract
 
+## Game controller
+
+A game controller works as soon as you connect it. You never need one. The
+names are those of an Xbox controller. On a PlayStation controller, A is
+Cross, B is Circle, X is Square and Y is Triangle.
+
+### The original bridge
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Go through your cards, and play one. |
+| A | Make this call, play this card, or go on. |
+| B | Pass. |
+| X | Your cards. |
+| Y | The dummy's cards. |
+| Left bumper | The trick on the table. |
+| Right bumper | The bids. |
+| Left trigger | Double or redouble. |
+| Right trigger | Score. |
+| Right stick, left and right | Choose a character. Press the stick to type it. Bid. Play a card. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: Clear what you typed; The contract; Who is vulnerable; Play the last trick back; What you can do now. |
+
+### Bridge at a table
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick, up and down | In the auction: go through the calls, and make one. |
+| Directional pad or left stick, left and right | Go through your cards. |
+| Directional pad or left stick, up and down | Go to another suit. |
+| Directional pad or left stick, left and right, after a hand | Go through its tricks. |
+| A | Make this call, play this card, or go on. |
+| B | Pass. |
+| X | Your cards. |
+| Y | The dummy's cards. |
+| Left bumper | The trick on the table. |
+| Right bumper | The auction. |
+| Left trigger | Double or redouble. |
+| Right trigger | The contract. |
+| Right stick, left and right | Choose a character. Press the stick to type it. Bid, for example 1 and H for one heart. |
+| Right stick, up and down | Choose one of these, and press the stick to do it: What the last calls mean; The last trick; Score; The cards you can play now; Between boards: play this board again. |
+
+### In every game
+
+| Control | What it does |
+| --- | --- |
+| Start | Stop the game and open the game menu, or go on. |
+| Back | What to do now. Press it again for the full help page. |
+| Press the left stick | The last message again. |
+
+### In the menus
+
+| Control | What it does |
+| --- | --- |
+| Directional pad or left stick | Up and down choose a line. Hold it to go on. Left goes back. |
+| A | Choose the line. |
+| B | Go back. |
+| X | The last message again. |
+| Left and right bumper | The first and the last line. |
+| Back | Help. |
+
+The controller vibrates with what happens in the game, if it can. Controller
+vibration, in Settings, turns that on or off for all LED games.
+
 ## Settings
 
 The game remembers your choices and high scores in `%APPDATA%\LED Bridge`.
@@ -252,6 +315,8 @@ on Linux and macOS, but that has not been tried.
 - `game.py`: deals, contracts, scores and the computer's card play
 - `handheld.py`: keys, words and picture of the original
 - `tables.py`: keys, words and sounds of bridge at a table
+- `gamepad.py` and `gamepad_keys.py`: game controllers, the same in all LED
+  games
 - `main.py`: the menus, options and high scores
 - `tricks.py`: following suit, taking tricks and looking ahead, shared by the
   trick games
