@@ -1,6 +1,6 @@
 [project]
 name = "led-bridge"
-version = "1.0.0"
+version = "1.1.0"
 description = "Contract bridge like the Bridge Challenger of 1979, with duplicate and rubber scores, for blind and sighted players"
 license = "MIT"
 requires-python = ">=3.10"
